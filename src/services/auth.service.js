@@ -8,13 +8,13 @@ const AppError = require('../utils/AppError');
 
 
 const signToken = (user) => 
- jwt.sign({id: user.id, role: user.role}, config.jwt.secret, {expiresIn: config.jwt.expiresIn})
+ jwt.sign({id: user.id, role: user.roles.map((r)=> r.name)}, config.jwt.secret, {expiresIn: config.jwt.expiresIn})
 
 
 module.exports = {
 
 async register({name, email, password}){
-    const user = await userService.create({name, email, password, role: 'user'});
+    const user = await userService.create({name, email, password, roles: ['user']});
     return {user, token: signToken(user)}
 },
 
